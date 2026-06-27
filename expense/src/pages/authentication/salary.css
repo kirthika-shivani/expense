@@ -1,0 +1,108 @@
+.salary-page{
+    padding:35px;
+    background:#eef3fb;
+    min-height:100vh;
+}
+
+.salary-page h1{
+    margin-bottom:30px;
+    font-size:36px;
+}
+
+.salary-card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.salary-icon{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#2962ff;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+}
+
+.salary-info h2{
+    color:gray;
+}
+
+.salary-info h1{
+    color:#2962ff;
+    margin:10px 0;
+    font-size:42px;
+}
+
+.salary-info p{
+    color:#555;
+    margin-bottom:20px;
+}
+
+.update-btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#2962ff;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.salary-summary{
+    margin-top:35px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.summary-box{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.summary-box h3{
+    color:gray;
+}
+
+.summary-box h2{
+    color:#2962ff;
+    margin-top:15px;
+    font-size:32px;
+}
+
+.salary-history{
+    margin-top:40px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.salary-history table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+.salary-history th{
+    background:#2962ff;
+    color:white;
+    padding:15px;
+}
+
+.salary-history td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}

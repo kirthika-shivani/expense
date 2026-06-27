@@ -1,0 +1,114 @@
+.expense-page{
+    padding:35px;
+    background:#eef3fb;
+    min-height:100vh;
+}
+
+.expense-page h1{
+    font-size:38px;
+    margin-bottom:30px;
+}
+
+.expense-card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.expense-icon{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#2962ff;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+}
+
+.expense-info h2{
+    color:gray;
+}
+
+.expense-info h1{
+    color:#2962ff;
+    font-size:42px;
+    margin:10px 0;
+}
+
+.add-expense-btn{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#2962ff;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.expense-summary{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.summary-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.summary-icon{
+    font-size:35px;
+    color:#2962ff;
+    margin-bottom:10px;
+}
+
+.summary-box h3{
+    color:#666;
+}
+
+.summary-box h2{
+    color:#2962ff;
+    margin-top:10px;
+}
+
+.expense-table{
+    margin-top:35px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.expense-table h2{
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#2962ff;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}

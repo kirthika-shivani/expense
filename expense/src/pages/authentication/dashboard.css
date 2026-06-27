@@ -1,0 +1,35 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+.dashboard{
+    display:flex;
+    min-height:100vh;
+    background:#eef3fb;
+}
+
+.main-content{
+    flex:1;
+    padding:30px;
+}
+
+.dashboard-grid{
+
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+    margin-top:25px;
+
+}
+
+.left-column,
+.right-column{
+
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+
+}
