@@ -5,7 +5,7 @@ function BudgetProgress() {
   const expenses = 20000;
   const savings = salary - expenses;
 
-  const expensePercentage = (expenses / salary) * 100;
+  const expensePercentage = (expenses / salary) * 100;  
   const savingsPercentage = (savings / salary) * 100;
 
   return (
@@ -13,7 +13,7 @@ function BudgetProgress() {
       <h2>Budget Progress</h2>
 
       <div className="progress-item">
-        <div className="progress-header">git 
+        <div className="progress-header">
           <span>Expenses</span>
           <span>₹{expenses.toLocaleString()}</span>
         </div>

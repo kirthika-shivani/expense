@@ -1,27 +1,44 @@
-.progress-card{
-
-background:white;
-padding:25px;
-border-radius:20px;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
-
+.budget-card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
 }
 
-.progress-bar{
-
-width:100%;
-height:18px;
-background:#ddd;
-border-radius:50px;
-margin-top:20px;
-overflow:hidden;
-
+.budget-card h2 {
+    margin-bottom: 25px;
+    color: #333;
 }
 
-.progress-fill{
+.progress-item {
+    margin-bottom: 25px;
+}
 
-width:65%;
-height:100%;
-background:linear-gradient(90deg,#2563eb,#06b6d4);
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
 
+.progress-bar {
+    width: 100%;
+    height: 16px;
+    background: #e5e7eb;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.expense-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444, #f97316);
+    border-radius: 30px;
+    transition: width 0.5s ease;
+}
+
+.saving-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    border-radius: 30px;
+    transition: width 0.5s ease;
 }
