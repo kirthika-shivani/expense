@@ -1,114 +1,275 @@
+/* ==========================
+   Expense Page
+========================== */
+
 .expense-page{
     padding:35px;
-    background:#eef3fb;
+    background:#f4f7fb;
     min-height:100vh;
+    font-family:'Poppins',sans-serif;
 }
 
-.expense-page h1{
-    font-size:38px;
+.page-title{
+    font-size:34px;
+    font-weight:700;
+    color:#1e3a8a;
     margin-bottom:30px;
 }
 
-.expense-card{
-    background:white;
+/* ==========================
+   Summary Card
+========================== */
+
+.expense-summary-card{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
     border-radius:20px;
     padding:30px;
+    margin-bottom:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.summary-left{
     display:flex;
     align-items:center;
     gap:25px;
-    box-shadow:0 10px 20px rgba(0,0,0,.08);
 }
 
-.expense-icon{
-    width:90px;
-    height:90px;
-    border-radius:50%;
-    background:#2962ff;
-    color:white;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:40px;
+.wallet-icon{
+    font-size:60px;
 }
 
-.expense-info h2{
-    color:gray;
+.summary-left h2{
+    font-size:22px;
+    margin-bottom:8px;
 }
 
-.expense-info h1{
-    color:#2962ff;
+.summary-left h1{
     font-size:42px;
-    margin:10px 0;
-}
-
-.add-expense-btn{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    background:#2962ff;
-    color:white;
-    border:none;
-    padding:12px 25px;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:16px;
-}
-
-.expense-summary{
-    margin-top:30px;
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
-}
-
-.summary-box{
-    background:white;
-    padding:25px;
-    border-radius:15px;
-    text-align:center;
-    box-shadow:0 10px 20px rgba(0,0,0,.08);
-}
-
-.summary-icon{
-    font-size:35px;
-    color:#2962ff;
     margin-bottom:10px;
 }
 
-.summary-box h3{
-    color:#666;
+.summary-left p{
+    opacity:.9;
 }
 
-.summary-box h2{
-    color:#2962ff;
-    margin-top:10px;
-}
+/* ==========================
+   Expense Form
+========================== */
 
-.expense-table{
-    margin-top:35px;
+.expense-form-card{
     background:white;
-    padding:30px;
     border-radius:20px;
-    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    padding:30px;
+    margin-bottom:35px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
 }
 
-.expense-table h2{
+.expense-form-card h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#1e3a8a;
+    margin-bottom:25px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.form-grid input,
+.form-grid select{
+    width:100%;
+    padding:15px;
+    border:1px solid #d1d5db;
+    border-radius:12px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+    background:white;
+}
+
+.form-grid input:focus,
+.form-grid select:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* ==========================
+   Button
+========================== */
+
+.add-btn{
+    margin-top:25px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:17px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition:.3s;
+}
+
+.add-btn:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+/* ==========================
+   Table
+========================== */
+
+.expense-table-card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.expense-table-card h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#1e3a8a;
     margin-bottom:20px;
 }
 
-table{
+.expense-table-card table{
     width:100%;
     border-collapse:collapse;
 }
 
-th{
-    background:#2962ff;
+.expense-table-card th{
+    background:#2563eb;
     color:white;
     padding:15px;
+    text-align:center;
+    font-size:15px;
 }
 
-td{
+.expense-table-card td{
     padding:15px;
     text-align:center;
-    border-bottom:1px solid #ddd;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.expense-table-card tbody tr:hover{
+    background:#f9fafb;
+}
+
+/* ==========================
+   Category Badge
+========================== */
+
+.category-badge{
+    display:inline-block;
+    background:#dbeafe;
+    color:#1d4ed8;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:600;
+}
+
+/* ==========================
+   Delete Button
+========================== */
+
+.delete-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    cursor:pointer;
+    transition:.3s;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:auto;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+    transform:scale(1.08);
+}
+
+/* ==========================
+   Scroll Table
+========================== */
+
+.expense-table-card{
+    overflow-x:auto;
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media(max-width:900px){
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+.summary-left{
+    flex-direction:column;
+    text-align:center;
+}
+
+.wallet-icon{
+    font-size:50px;
+}
+
+.summary-left h1{
+    font-size:34px;
+}
+
+.page-title{
+    font-size:28px;
+}
+
+.add-btn{
+    width:100%;
+    justify-content:center;
+}
+
+.expense-table-card table{
+    min-width:700px;
+}
+
+}
+
+@media(max-width:600px){
+
+.expense-page{
+    padding:20px;
+}
+
+.expense-summary-card,
+.expense-form-card,
+.expense-table-card{
+    padding:20px;
+}
+
+.summary-left h1{
+    font-size:30px;
+}
+
+.summary-left h2{
+    font-size:20px;
+}
+
+.form-grid input,
+.form-grid select{
+    padding:12px;
+}
+
 }

@@ -1,90 +1,151 @@
 import "./settings.css";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   FaUserCircle,
+  FaEnvelope,
   FaLock,
-  FaBell,
   FaMoon,
+  FaBell,
+  FaSignOutAlt,
   FaSave,
 } from "react-icons/fa";
 
 function Settings() {
+  const navigate = useNavigate();
+
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
+  const logout = () => {
+    localStorage.removeItem("user");
+    navigate("/");
+  };
+
+  const updatePassword = () => {
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    alert("Password update feature will be connected to backend.");
+  };
+
   return (
     <div className="settings-page">
 
       <h1>⚙ Settings</h1>
 
-      <div className="settings-card">
+      <div className="profile-card">
 
-        <h2>
-          <FaUserCircle /> Profile Information
-        </h2>
+        <FaUserCircle className="profile-icon"/>
 
-        <div className="input-group">
-          <label>Full Name</label>
-          <input type="text" defaultValue="user" />
-        </div>
+        <h2>{user.name}</h2>
 
-        <div className="input-group">
-          <label>Email</label>
-          <input type="email" defaultValue="user@gmail.com" />
-        </div>
+        <p>
+          <FaEnvelope /> {user.email}
+        </p>
 
       </div>
 
       <div className="settings-card">
 
         <h2>
-          <FaLock /> Change Password
+          <FaLock />
+          Change Password
         </h2>
 
-        <div className="input-group">
-          <label>Current Password</label>
-          <input type="password" />
-        </div>
+        <input
+          type="password"
+          placeholder="Current Password"
+          value={currentPassword}
+          onChange={(e)=>setCurrentPassword(e.target.value)}
+        />
 
-        <div className="input-group">
-          <label>New Password</label>
-          <input type="password" />
-        </div>
+        <input
+          type="password"
+          placeholder="New Password"
+          value={newPassword}
+          onChange={(e)=>setNewPassword(e.target.value)}
+        />
 
-        <div className="input-group">
-          <label>Confirm Password</label>
-          <input type="password" />
-        </div>
+        <input
+          type="password"
+          placeholder="Confirm Password"
+          value={confirmPassword}
+          onChange={(e)=>setConfirmPassword(e.target.value)}
+        />
+
+        <button
+          className="save-btn"
+          onClick={updatePassword}
+        >
+          <FaSave />
+          Update Password
+        </button>
 
       </div>
 
       <div className="settings-card">
 
-        <h2>
-          <FaBell /> Preferences
-        </h2>
+        <h2>Preferences</h2>
 
-        <div className="toggle">
+        <div className="setting-item">
 
-          <label>
-            <FaBell /> Email Notifications
+          <div>
+
+            <FaMoon />
+
+            Dark Mode
+
+          </div>
+
+          <label className="switch">
+
+            <input type="checkbox"/>
+
+            <span className="slider"></span>
+
           </label>
 
-          <input type="checkbox" defaultChecked />
-
         </div>
 
-        <div className="toggle">
+        <div className="setting-item">
 
-          <label>
-            <FaMoon /> Dark Mode
+          <div>
+
+            <FaBell />
+
+            Notifications
+
+          </div>
+
+          <label className="switch">
+
+            <input type="checkbox" defaultChecked/>
+
+            <span className="slider"></span>
+
           </label>
-
-          <input type="checkbox" />
 
         </div>
 
       </div>
 
-      <button className="save-btn">
-        <FaSave />
-        Save Changes
+      <button
+        className="logout-btn"
+        onClick={logout}
+      >
+        <FaSignOutAlt />
+        Logout
       </button>
 
     </div>

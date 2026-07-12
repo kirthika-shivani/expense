@@ -1,37 +1,95 @@
-.summary-grid{
-
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:25px;
-
+.summary-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+    margin-bottom:35px;
 }
 
 .card{
-
-background:white;
-padding:25px;
-border-radius:20px;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
-transition:.3s;
-
+    position:relative;
+    overflow:hidden;
+    padding:30px;
+    border-radius:22px;
+    color:white;
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+    transition:.35s;
+    cursor:pointer;
 }
 
 .card:hover{
+    transform:translateY(-8px) scale(1.03);
+}
 
-transform:translateY(-8px);
+.card::before{
+    content:"";
+    position:absolute;
+    top:-50px;
+    right:-50px;
+    width:140px;
+    height:140px;
+    background:rgba(255,255,255,.15);
+    border-radius:50%;
+}
 
+.icon{
+    width:70px;
+    height:70px;
+    background:rgba(255,255,255,.25);
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    margin-bottom:20px;
 }
 
 .card h3{
-
-color:gray;
-margin-bottom:15px;
-
+    font-size:18px;
+    margin-bottom:12px;
+    font-weight:500;
 }
 
 .card h2{
+    font-size:34px;
+    margin-bottom:10px;
+    font-weight:700;
+}
 
-color:#2563eb;
-font-size:34px;
+.card p{
+    opacity:.9;
+    font-size:15px;
+}
+
+/* Individual Card Colors */
+
+.salary-card{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+}
+
+.expense-card{
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+}
+
+.savings-card{
+    background:linear-gradient(135deg,#10b981,#059669);
+}
+
+.balance-card{
+    background:linear-gradient(135deg,#8b5cf6,#7c3aed);
+}
+
+@media(max-width:768px){
+
+.summary-cards{
+    grid-template-columns:1fr;
+}
+
+.card{
+    padding:25px;
+}
+
+.card h2{
+    font-size:28px;
+}
 
 }

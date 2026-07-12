@@ -1,75 +1,113 @@
 .report-page{
-    padding:40px;
-    background:#f4f7fc;
+    padding:35px;
+    background:#f4f7fb;
     min-height:100vh;
 }
 
 .report-page h1{
-    font-size:38px;
+    color:#1e3a8a;
     margin-bottom:30px;
 }
 
-.report-cards{
+.report-grid{
     display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:25px;
-    margin-bottom:40px;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:35px;
 }
 
 .report-card{
     background:white;
-    padding:30px;
     border-radius:20px;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    padding:25px;
     text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
 }
 
-.report-icon{
-    font-size:40px;
-    color:#2563eb;
+.report-card:hover{
+    transform:translateY(-5px);
+}
+
+.report-card svg{
+    font-size:55px;
     margin-bottom:15px;
 }
 
-.report-card h3{
+.salary svg{
+    color:#2563eb;
+}
+
+.expense svg{
+    color:#ef4444;
+}
+
+.saving svg{
+    color:#10b981;
+}
+
+.percent svg{
+    color:#f59e0b;
+}
+
+.report-card h2{
     color:#666;
     margin-bottom:10px;
 }
 
-.report-card h2{
-    color:#2563eb;
-    font-size:32px;
+.report-card h1{
+    color:#111827;
+    font-size:30px;
 }
 
-.summary-section,
-.category-report{
+.summary-card{
     background:white;
-    margin-top:30px;
     padding:30px;
     border-radius:20px;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
 }
 
-.summary-section h2,
-.category-report h2{
+.summary-card h2{
+    color:#1e3a8a;
+    display:flex;
+    align-items:center;
+    gap:10px;
     margin-bottom:20px;
 }
 
-table{
+.summary-card table{
     width:100%;
     border-collapse:collapse;
 }
 
-th{
-    background:#2563eb;
-    color:white;
-    padding:15px;
-}
-
-td{
-    padding:15px;
+.summary-card td{
+    padding:18px;
     border-bottom:1px solid #ddd;
+    font-size:17px;
 }
 
-tr:hover{
-    background:#f1f5ff;
+.summary-card tr:last-child td{
+    border:none;
+}
+
+.summary-card td:last-child{
+    text-align:right;
+    font-weight:600;
+    color:#2563eb;
+}
+
+@media(max-width:1000px){
+
+.report-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:700px){
+
+.report-grid{
+    grid-template-columns:1fr;
+}
+
 }

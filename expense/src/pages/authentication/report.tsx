@@ -1,117 +1,137 @@
 import "./report.css";
+import { useEffect, useState } from "react";
+import axios from "axios";
+
 import {
   FaMoneyBillWave,
   FaWallet,
   FaPiggyBank,
   FaChartPie,
+  FaCalendarAlt,
 } from "react-icons/fa";
 
 function Reports() {
-  const salary = 60000;
-  const expenses = 20000;
-  const savings = 40000;
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
 
-  const reportData = [
-    { category: "Food", amount: "₹8,000" },
-    { category: "Shopping", amount: "₹6,000" },
-    { category: "Travel", amount: "₹4,000" },
-    { category: "Bills", amount: "₹2,000" },
-  ];
+  const [salary, setSalary] = useState(0);
+  const [expenses, setExpenses] = useState(0);
+  const [savings, setSavings] = useState(0);
+
+  useEffect(() => {
+    fetchReport();
+  }, []);
+
+  const fetchReport = async () => {
+    try {
+      const salaryRes = await axios.get(
+        `http://localhost:5000/api/salary/${user.id}`
+      );
+
+      let currentSalary = 0;
+
+      if (salaryRes.data.length > 0) {
+        currentSalary = Number(salaryRes.data[0].salary);
+      }
+
+      const expenseRes = await axios.get(
+        `http://localhost:5000/api/expense/${user.id}`
+      );
+
+      const totalExpense = expenseRes.data.reduce(
+        (sum: number, item: any) => sum + Number(item.amount),
+        0
+      );
+
+      setSalary(currentSalary);
+      setExpenses(totalExpense);
+      setSavings(currentSalary - totalExpense);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const percentage =
+    salary > 0 ? ((savings / salary) * 100).toFixed(1) : "0";
 
   return (
     <div className="report-page">
 
       <h1>📊 Financial Reports</h1>
 
-      <div className="report-cards">
+      <div className="report-grid">
 
         <div className="report-card salary">
-          <FaMoneyBillWave className="report-icon" />
-          <h3>Total Salary</h3>
-          <h2>₹{salary.toLocaleString()}</h2>
+
+          <FaMoneyBillWave />
+
+          <h2>Total Salary</h2>
+
+          <h1>₹ {salary.toLocaleString()}</h1>
+
         </div>
 
         <div className="report-card expense">
-          <FaWallet className="report-icon" />
-          <h3>Total Expenses</h3>
-          <h2>₹{expenses.toLocaleString()}</h2>
+
+          <FaWallet />
+
+          <h2>Total Expenses</h2>
+
+          <h1>₹ {expenses.toLocaleString()}</h1>
+
         </div>
 
-        <div className="report-card savings">
-          <FaPiggyBank className="report-icon" />
-          <h3>Total Savings</h3>
-          <h2>₹{savings.toLocaleString()}</h2>
+        <div className="report-card saving">
+
+          <FaPiggyBank />
+
+          <h2>Total Savings</h2>
+
+          <h1>₹ {savings.toLocaleString()}</h1>
+
+        </div>
+
+        <div className="report-card percent">
+
+          <FaChartPie />
+
+          <h2>Savings Rate</h2>
+
+          <h1>{percentage}%</h1>
+
         </div>
 
       </div>
 
-      <div className="summary-section">
+      <div className="summary-card">
 
         <h2>
-          <FaChartPie /> Monthly Summary
+          <FaCalendarAlt />
+          Monthly Financial Summary
         </h2>
 
         <table>
 
-          <thead>
-            <tr>
-              <th>Month</th>
-              <th>Salary</th>
-              <th>Expenses</th>
-              <th>Savings</th>
-            </tr>
-          </thead>
-
           <tbody>
 
             <tr>
-              <td>April 2026</td>
-              <td>₹60,000</td>
-              <td>₹18,000</td>
-              <td>₹42,000</td>
+              <td>Total Salary</td>
+              <td>₹ {salary.toLocaleString()}</td>
             </tr>
 
             <tr>
-              <td>May 2026</td>
-              <td>₹60,000</td>
-              <td>₹22,000</td>
-              <td>₹38,000</td>
+              <td>Total Expenses</td>
+              <td>₹ {expenses.toLocaleString()}</td>
             </tr>
 
             <tr>
-              <td>June 2026</td>
-              <td>₹60,000</td>
-              <td>₹20,000</td>
-              <td>₹40,000</td>
+              <td>Total Savings</td>
+              <td>₹ {savings.toLocaleString()}</td>
             </tr>
 
-          </tbody>
-
-        </table>
-
-      </div>
-
-      <div className="category-report">
-
-        <h2>Expense Categories</h2>
-
-        <table>
-
-          <thead>
             <tr>
-              <th>Category</th>
-              <th>Amount</th>
+              <td>Savings Percentage</td>
+              <td>{percentage}%</td>
             </tr>
-          </thead>
-
-          <tbody>
-
-            {reportData.map((item, index) => (
-              <tr key={index}>
-                <td>{item.category}</td>
-                <td>{item.amount}</td>
-              </tr>
-            ))}
 
           </tbody>
 

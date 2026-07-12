@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 import {
   FaUser,
   FaEnvelope,
@@ -17,18 +18,35 @@ function Register() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const handleRegister = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleRegister = async (e: React.FormEvent) => {
+  e.preventDefault();
 
-    if (password !== confirmPassword) {
-      alert("Passwords do not match");
-      return;
-    }
+  if (password !== confirmPassword) {
+    alert("Passwords do not match");
+    return;
+  }
 
-    alert("Registration Successful!");
+  try {
+    const response = await axios.post(
+      "http://localhost:5000/api/auth/register",
+      {
+        name,
+        email,
+        password,
+      }
+    );
+
+    alert(response.data.message);
 
     navigate("/");
-  };
+  } catch (error: any) {
+    if (error.response) {
+      alert(error.response.data.message);
+    } else {
+      alert("Server Error");
+    }
+  }
+};
 
   return (
     <div className="register-page">

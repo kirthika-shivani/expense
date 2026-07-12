@@ -1,114 +1,279 @@
 import "./expense.css";
+import { useEffect, useState } from "react";
+import axios from "axios";
+
 import {
   FaWallet,
   FaPlusCircle,
-  FaShoppingCart,
-  FaUtensils,
-  FaBus,
-  FaGamepad
+  FaTrash,
+  FaMoneyBillWave,
+  FaCalendarAlt,
 } from "react-icons/fa";
 
+interface Expense {
+  id: number;
+  title: string;
+  amount: number;
+  category: string;
+  expense_date: string;
+}
+
 function Expenses() {
-  const totalExpense = 20000;
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+  const [title, setTitle] = useState("");
+  const [amount, setAmount] = useState("");
+  const [category, setCategory] = useState("Food");
+  const [expenseDate, setExpenseDate] = useState("");
+
+  const [expenses, setExpenses] = useState<Expense[]>([]);
+  const [totalExpense, setTotalExpense] = useState(0);
+
+  useEffect(() => {
+    fetchExpenses();
+  }, []);
+
+  const fetchExpenses = async () => {
+    try {
+      const response = await axios.get(
+        `http://localhost:5000/api/expense/${user.id}`
+      );
+
+      setExpenses(response.data);
+
+      const total = response.data.reduce(
+        (sum: number, item: Expense) => sum + Number(item.amount),
+        0
+      );
+
+      setTotalExpense(total);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const addExpense = async () => {
+    if (!title || !amount || !expenseDate) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/api/expense/add",
+        {
+          user_id: user.id,
+          title,
+          amount: Number(amount),
+          category,
+          expense_date: expenseDate,
+        }
+      );
+
+      alert(response.data.message);
+
+      setTitle("");
+      setAmount("");
+      setCategory("Food");
+      setExpenseDate("");
+
+      fetchExpenses();
+    } catch (error: any) {
+      if (error.response) {
+        alert(error.response.data.message);
+      } else {
+        alert("Server Error");
+      }
+    }
+  };
+
+  const deleteExpense = async (id: number) => {
+    if (!window.confirm("Delete this expense?")) {
+      return;
+    }
+
+    try {
+      await axios.delete(
+        `http://localhost:5000/api/expense/delete/${id}`
+      );
+
+      fetchExpenses();
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <div className="expense-page">
 
-      <h1>💳 Expenses</h1>
+      <h1 className="page-title">💸 Expense Management</h1>
 
-      <div className="expense-card">
+      {/* Summary Card */}
 
-        <div className="expense-icon">
-          <FaWallet />
-        </div>
+      <div className="expense-summary-card">
 
-        <div className="expense-info">
-          <h2>Total Expenses</h2>
-          <h1>₹{totalExpense.toLocaleString()}</h1>
+        <div className="summary-left">
 
-          <button className="add-expense-btn">
-            <FaPlusCircle />
-            Add Expense
-          </button>
+          <FaWallet className="wallet-icon"/>
 
-        </div>
+          <div>
 
-      </div>
+            <h2>Total Expenses</h2>
 
-      <div className="expense-summary">
+            <h1>₹ {totalExpense.toLocaleString()}</h1>
 
-        <div className="summary-box">
-          <FaShoppingCart className="summary-icon" />
-          <h3>Shopping</h3>
-          <h2>₹8,000</h2>
-        </div>
+            <p>Track all your monthly expenses</p>
 
-        <div className="summary-box">
-          <FaUtensils className="summary-icon" />
-          <h3>Food</h3>
-          <h2>₹5,000</h2>
-        </div>
+          </div>
 
-        <div className="summary-box">
-          <FaBus className="summary-icon" />
-          <h3>Travel</h3>
-          <h2>₹4,000</h2>
-        </div>
-
-        <div className="summary-box">
-          <FaGamepad className="summary-icon" />
-          <h3>Entertainment</h3>
-          <h2>₹3,000</h2>
         </div>
 
       </div>
 
-      <div className="expense-table">
+      {/* Add Expense */}
 
-        <h2>Recent Expenses</h2>
+      <div className="expense-form-card">
+
+        <h2>
+          <FaMoneyBillWave />
+          Add Expense
+        </h2>
+
+        <div className="form-grid">
+
+          <input
+            type="text"
+            placeholder="Expense Title"
+            value={title}
+            onChange={(e)=>setTitle(e.target.value)}
+          />
+
+          <input
+            type="number"
+            placeholder="Amount"
+            value={amount}
+            onChange={(e)=>setAmount(e.target.value)}
+          />
+
+          <select
+            value={category}
+            onChange={(e)=>setCategory(e.target.value)}
+          >
+
+            <option>Food</option>
+            <option>Shopping</option>
+            <option>Travel</option>
+            <option>Bills</option>
+            <option>Entertainment</option>
+            <option>Medical</option>
+            <option>Education</option>
+            <option>Others</option>
+
+          </select>
+
+          <input
+            type="date"
+            value={expenseDate}
+            onChange={(e)=>setExpenseDate(e.target.value)}
+          />
+
+        </div>
+
+        <button
+          className="add-btn"
+          onClick={addExpense}
+        >
+          <FaPlusCircle />
+          Add Expense
+        </button>
+
+      </div>
+
+      {/* Expense Table */}
+
+      <div className="expense-table-card">
+
+        <h2>
+          <FaCalendarAlt />
+          Expense History
+        </h2>
 
         <table>
 
           <thead>
 
             <tr>
+
               <th>Date</th>
+
+              <th>Title</th>
+
               <th>Category</th>
-              <th>Description</th>
+
               <th>Amount</th>
+
+              <th>Action</th>
+
             </tr>
 
           </thead>
 
           <tbody>
 
-            <tr>
-              <td>26/06/2026</td>
-              <td>Food</td>
-              <td>Lunch</td>
-              <td>₹500</td>
-            </tr>
+            {expenses.length===0 ? (
 
-            <tr>
-              <td>25/06/2026</td>
-              <td>Shopping</td>
-              <td>Clothes</td>
-              <td>₹1200</td>
-            </tr>
+              <tr>
 
-            <tr>
-              <td>24/06/2026</td>
-              <td>Travel</td>
-              <td>Bus Ticket</td>
-              <td>₹300</td>
-            </tr>
+                <td colSpan={5}>
+                  No Expenses Found
+                </td>
 
-            <tr>
-              <td>23/06/2026</td>
-              <td>Entertainment</td>
-              <td>Movie</td>
-              <td>₹800</td>
-            </tr>
+              </tr>
+
+            ) : (
+
+              expenses.map((expense)=>(
+
+                <tr key={expense.id}>
+
+                  <td>{expense.expense_date}</td>
+
+                  <td>{expense.title}</td>
+
+                  <td>
+
+                    <span className="category-badge">
+
+                      {expense.category}
+
+                    </span>
+
+                  </td>
+
+                  <td>
+
+                    ₹ {Number(expense.amount).toLocaleString()}
+
+                  </td>
+
+                  <td>
+
+                    <button
+                      className="delete-btn"
+                      onClick={()=>deleteExpense(expense.id)}
+                    >
+
+                      <FaTrash />
+
+                    </button>
+
+                  </td>
+
+                </tr>
+
+              ))
+
+            )}
 
           </tbody>
 

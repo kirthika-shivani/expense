@@ -1,29 +1,108 @@
 import "./salary.css";
-import { FaMoneyBillWave, FaCalendarAlt, FaEdit } from "react-icons/fa";
+import { useState, useEffect } from "react";
+import axios from "axios";
+import {
+  FaMoneyBillWave,
+  FaCalendarAlt,
+  FaEdit,
+  FaHistory,
+} from "react-icons/fa";
 
 function Salary() {
-  const monthlySalary = 60000;
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+  const [salary, setSalary] = useState<number | string>("");
+  const [history, setHistory] = useState<any[]>([]);
+
+  useEffect(() => {
+    if (user.id) {
+      fetchSalary();
+    }
+  }, []);
+
+  const fetchSalary = async () => {
+    try {
+      const response = await axios.get(
+        `http://localhost:5000/api/salary/${user.id}`
+      );
+
+      if (response.data.length > 0) {
+        setSalary(response.data[0].salary);
+        setHistory(response.data);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const saveSalary = async () => {
+    if (!salary) {
+      alert("Please enter your salary");
+      return;
+    }
+
+    try {
+      const today = new Date();
+
+      const response = await axios.post(
+        "http://localhost:5000/api/salary/add",
+        {
+          user_id: user.id,
+          salary: Number(salary),
+          month: today.toLocaleString("default", {
+            month: "long",
+          }),
+          year: today.getFullYear(),
+        }
+      );
+
+      alert(response.data.message);
+
+      fetchSalary();
+    } catch (error: any) {
+      if (error.response) {
+        alert(error.response.data.message);
+      } else {
+        alert("Server Error");
+      }
+    }
+  };
 
   return (
     <div className="salary-page">
 
-      <h1>💰 Salary Details</h1>
+      <h1 className="page-title">💰 Salary Management</h1>
 
       <div className="salary-card">
 
-        <div className="salary-icon">
-          <FaMoneyBillWave />
+        <div className="salary-left">
+
+          <FaMoneyBillWave className="salary-icon" />
+
+          <div>
+
+            <h2>Current Salary</h2>
+
+            <h1>₹ {Number(salary).toLocaleString()}</h1>
+
+            <p>
+              <FaCalendarAlt /> Current Month Salary
+            </p>
+
+          </div>
+
         </div>
 
-        <div className="salary-info">
-          <h2>Current Monthly Salary</h2>
-          <h1>₹{monthlySalary.toLocaleString()}</h1>
+        <div className="salary-right">
 
-          <p>
-            <FaCalendarAlt /> Received every month on the 1st
-          </p>
+          <input
+            type="number"
+            placeholder="Enter New Salary"
+            value={salary}
+            onChange={(e) => setSalary(Number(e.target.value))}
+          />
 
-          <button className="update-btn">
+          <button onClick={saveSalary}>
             <FaEdit />
             Update Salary
           </button>
@@ -32,57 +111,39 @@ function Salary() {
 
       </div>
 
-      <div className="salary-summary">
+      <div className="history-card">
 
-        <div className="summary-box">
-          <h3>Monthly Salary</h3>
-          <h2>₹60,000</h2>
-        </div>
-
-        <div className="summary-box">
-          <h3>Annual Salary</h3>
-          <h2>₹7,20,000</h2>
-        </div>
-
-        <div className="summary-box">
-          <h3>Total Received</h3>
-          <h2>₹1,80,000</h2>
-        </div>
-
-      </div>
-
-      <div className="salary-history">
-
-        <h2>Salary History</h2>
+        <h2>
+          <FaHistory /> Salary History
+        </h2>
 
         <table>
 
           <thead>
+
             <tr>
               <th>Month</th>
+              <th>Year</th>
               <th>Salary</th>
-              <th>Status</th>
             </tr>
+
           </thead>
 
           <tbody>
-            <tr>
-              <td>April 2026</td>
-              <td>₹60,000</td>
-              <td>✅ Credited</td>
-            </tr>
 
-            <tr>
-              <td>May 2026</td>
-              <td>₹60,000</td>
-              <td>✅ Credited</td>
-            </tr>
+            {history.map((item) => (
 
-            <tr>
-              <td>June 2026</td>
-              <td>₹60,000</td>
-              <td>✅ Credited</td>
-            </tr>
+              <tr key={item.id}>
+
+                <td>{item.month}</td>
+
+                <td>{item.year}</td>
+
+                <td>₹ {Number(item.salary).toLocaleString()}</td>
+
+              </tr>
+
+            ))}
 
           </tbody>
 
